@@ -6,6 +6,7 @@ This first version focuses only on **employee management** so the project can gr
 
 ## Current Features
 
+### Employee management
 - Add employees
 - Edit employees
 - Remove employees
@@ -16,6 +17,16 @@ This first version focuses only on **employee management** so the project can gr
   - phone
   - role
   - active/inactive status
+
+### Shift scheduling
+- Create shifts by date
+- Set start and end time
+- Store break duration in minutes
+- Assign employees to shifts
+- Prevent overlapping shifts for the same employee
+- Restrict shift assignment to active employees
+- List, edit, and remove shifts
+
 - SQLite database setup with SQL schema
 - Console-based menu for simple local use
 
@@ -25,6 +36,7 @@ This first version focuses only on **employee management** so the project can gr
 BookSys/
 ├── README.md
 ├── sql/
+│   ├── sample-data.sql
 │   └── schema.sql
 └── src/
     └── booksys/
@@ -32,11 +44,16 @@ BookSys/
         ├── db/
         │   ├── DatabaseManager.java
         │   └── SQLiteConnector.java
-        └── employee/
-            ├── Employee.java
-            ├── EmployeeDao.java
-            ├── EmployeeService.java
-            └── EmployeeConsoleUi.java
+        ├── employee/
+        │   ├── Employee.java
+        │   ├── EmployeeDao.java
+        │   ├── EmployeeService.java
+        │   └── EmployeeConsoleUi.java
+        └── shift/
+            ├── Shift.java
+            ├── ShiftConsoleUi.java
+            ├── ShiftDao.java
+            └── ShiftService.java
 ```
 
 ## Tech Choice
@@ -98,18 +115,16 @@ java -cp out:/usr/share/java/sqlite-jdbc.jar:/usr/share/java/slf4j-api.jar:/usr/
 ## Next Steps
 
 Planned future modules:
-- employee scheduling
-- shift assignment
 - holiday/absence tracking
 - customer bookings
 - simple reports
 
 Recommended next build steps:
-1. Add shift tables and assignment logic
-2. Add absence/holiday records
-3. Add customers and bookings
-4. Add reporting queries
-5. Add search, filters, and better validation
+1. Add absence/holiday records
+2. Add customers and bookings
+3. Add reporting queries
+4. Add search, filters, and better validation
+5. Improve scheduling views by employee/date
 
 ## Employee Fields
 
@@ -120,6 +135,25 @@ Each employee stores:
 - `phone`
 - `role`
 - `active`
+
+## Shift Fields
+
+Each shift stores:
+- `id`
+- `employee_id`
+- `shift_date`
+- `start_time`
+- `end_time`
+- `break_minutes`
+
+## Scheduling Rules
+
+- A shift can only be assigned to an existing employee
+- A shift can only be assigned to an active employee
+- End time must be after start time
+- Break minutes cannot be negative
+- Break minutes must be shorter than the shift length
+- Overlapping shifts for the same employee on the same date are blocked
 
 ## Design Goal
 

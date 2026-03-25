@@ -21,9 +21,20 @@ public class DatabaseManager {
                 "active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1))" +
                 ")";
 
+        String createShiftsTable = "CREATE TABLE IF NOT EXISTS shifts (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "employee_id INTEGER NOT NULL, " +
+                "shift_date TEXT NOT NULL, " +
+                "start_time TEXT NOT NULL, " +
+                "end_time TEXT NOT NULL, " +
+                "break_minutes INTEGER NOT NULL DEFAULT 0 CHECK (break_minutes >= 0), " +
+                "FOREIGN KEY (employee_id) REFERENCES employees(id)" +
+                ")";
+
         try (Connection connection = connector.getConnection();
              Statement statement = connection.createStatement()) {
             statement.execute(createEmployeesTable);
+            statement.execute(createShiftsTable);
         } catch (SQLException e) {
             throw new RuntimeException("Failed to initialise database: " + e.getMessage(), e);
         }

@@ -35,7 +35,7 @@ public class EmployeeConsoleUi {
                         break;
                     case "5":
                         running = false;
-                        System.out.println("Exiting BookSys.");
+                        System.out.println("Returning to main menu.");
                         break;
                     default:
                         System.out.println("Invalid option. Please try again.");
