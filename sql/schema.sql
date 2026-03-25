@@ -25,3 +25,23 @@ CREATE TABLE IF NOT EXISTS absences (
     note TEXT,
     FOREIGN KEY (employee_id) REFERENCES employees(id)
 );
+
+CREATE TABLE IF NOT EXISTS restaurant_tables (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    table_name TEXT NOT NULL,
+    capacity INTEGER NOT NULL CHECK (capacity > 0),
+    active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1))
+);
+
+CREATE TABLE IF NOT EXISTS bookings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    customer_name TEXT NOT NULL,
+    customer_phone TEXT NOT NULL,
+    customer_email TEXT,
+    booking_date TEXT NOT NULL,
+    booking_time TEXT NOT NULL,
+    party_size INTEGER NOT NULL CHECK (party_size > 0),
+    table_id INTEGER NOT NULL,
+    notes TEXT,
+    FOREIGN KEY (table_id) REFERENCES restaurant_tables(id)
+);

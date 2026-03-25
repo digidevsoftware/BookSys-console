@@ -35,6 +35,19 @@ This first version focuses only on **employee management** so the project can gr
 - List, edit, and remove absences
 - Prevent duplicate absence records for the same employee on the same date
 
+### Restaurant tables
+- Add, edit, remove, and list restaurant tables
+- Store table name/number, capacity, and active/inactive status
+
+### Customer bookings
+- Create restaurant bookings
+- Store customer name, phone, optional email, date, time, party size, and notes
+- Assign a restaurant table to each booking
+- Prevent double-booking the same table at the same date and time
+- Prevent bookings on inactive tables
+- Prevent party sizes that exceed table capacity
+- List, edit, and remove bookings
+
 - SQLite database setup with SQL schema
 - Console-based menu for simple local use
 
@@ -57,11 +70,21 @@ BookSys/
         │   ├── AbsenceConsoleUi.java
         │   ├── AbsenceDao.java
         │   └── AbsenceService.java
+        ├── booking/
+        │   ├── Booking.java
+        │   ├── BookingConsoleUi.java
+        │   ├── BookingDao.java
+        │   └── BookingService.java
         ├── employee/
         │   ├── Employee.java
         │   ├── EmployeeDao.java
         │   ├── EmployeeService.java
         │   └── EmployeeConsoleUi.java
+        ├── restaurant/
+        │   ├── RestaurantTable.java
+        │   ├── RestaurantTableConsoleUi.java
+        │   ├── RestaurantTableDao.java
+        │   └── RestaurantTableService.java
         └── shift/
             ├── Shift.java
             ├── ShiftConsoleUi.java
@@ -128,15 +151,14 @@ java -cp out:/usr/share/java/sqlite-jdbc.jar:/usr/share/java/slf4j-api.jar:/usr/
 ## Next Steps
 
 Planned future modules:
-- customer bookings
 - simple reports
 
 Recommended next build steps:
-1. Add customers and bookings
-2. Add reporting queries
-3. Add search, filters, and better validation
-4. Improve scheduling views by employee/date
-5. Add multi-day holiday ranges later if needed
+1. Add reporting queries
+2. Add search, filters, and better validation
+3. Improve scheduling views by employee/date
+4. Add multi-day holiday ranges later if needed
+5. Add booking durations or time-slot ranges later if needed
 
 ## Employee Fields
 
@@ -175,6 +197,17 @@ Each shift stores:
 - Absence date must be in `YYYY-MM-DD` format
 - Absence type must be `holiday` or `sickness`
 - Duplicate absences for the same employee on the same date are blocked
+
+## Restaurant Booking Rules
+
+- A booking must have a customer name and phone number
+- Customer email is optional, but must be valid if provided
+- Booking date must be in `YYYY-MM-DD` format
+- Booking time must be in `HH:MM` format
+- Party size must be greater than zero
+- The selected table must exist and be active
+- Party size cannot exceed table capacity
+- The same table cannot be double-booked at the same date and time
 
 ## Design Goal
 

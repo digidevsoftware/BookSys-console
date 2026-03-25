@@ -40,11 +40,33 @@ public class DatabaseManager {
                 "FOREIGN KEY (employee_id) REFERENCES employees(id)" +
                 ")";
 
+        String createRestaurantTablesTable = "CREATE TABLE IF NOT EXISTS restaurant_tables (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "table_name TEXT NOT NULL, " +
+                "capacity INTEGER NOT NULL CHECK (capacity > 0), " +
+                "active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1))" +
+                ")";
+
+        String createBookingsTable = "CREATE TABLE IF NOT EXISTS bookings (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "customer_name TEXT NOT NULL, " +
+                "customer_phone TEXT NOT NULL, " +
+                "customer_email TEXT, " +
+                "booking_date TEXT NOT NULL, " +
+                "booking_time TEXT NOT NULL, " +
+                "party_size INTEGER NOT NULL CHECK (party_size > 0), " +
+                "table_id INTEGER NOT NULL, " +
+                "notes TEXT, " +
+                "FOREIGN KEY (table_id) REFERENCES restaurant_tables(id)" +
+                ")";
+
         try (Connection connection = connector.getConnection();
              Statement statement = connection.createStatement()) {
             statement.execute(createEmployeesTable);
             statement.execute(createShiftsTable);
             statement.execute(createAbsencesTable);
+            statement.execute(createRestaurantTablesTable);
+            statement.execute(createBookingsTable);
         } catch (SQLException e) {
             throw new RuntimeException("Failed to initialise database: " + e.getMessage(), e);
         }
