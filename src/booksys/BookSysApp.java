@@ -6,6 +6,8 @@ import booksys.absence.AbsenceService;
 import booksys.booking.BookingConsoleUi;
 import booksys.booking.BookingDao;
 import booksys.booking.BookingService;
+import booksys.dashboard.DashboardConsoleUi;
+import booksys.dashboard.DashboardService;
 import booksys.db.DatabaseManager;
 import booksys.db.SQLiteConnector;
 import booksys.employee.EmployeeConsoleUi;
@@ -41,27 +43,31 @@ public class BookSysApp {
         BookingDao bookingDao = new BookingDao(connector);
         BookingService bookingService = new BookingService(bookingDao, restaurantTableService);
 
+        DashboardService dashboardService = new DashboardService(bookingDao, shiftDao, absenceDao, employeeDao, restaurantTableDao);
+
         Scanner scanner = new Scanner(System.in);
+        DashboardConsoleUi dashboardConsoleUi = new DashboardConsoleUi(dashboardService, scanner);
         EmployeeConsoleUi employeeConsoleUi = new EmployeeConsoleUi(employeeService, scanner);
         ShiftConsoleUi shiftConsoleUi = new ShiftConsoleUi(shiftService, employeeService, scanner);
         AbsenceConsoleUi absenceConsoleUi = new AbsenceConsoleUi(absenceService, employeeService, scanner);
         RestaurantTableConsoleUi restaurantTableConsoleUi = new RestaurantTableConsoleUi(restaurantTableService, scanner);
         BookingConsoleUi bookingConsoleUi = new BookingConsoleUi(bookingService, restaurantTableService, scanner);
 
-        startMainMenu(scanner, employeeConsoleUi, shiftConsoleUi, absenceConsoleUi, restaurantTableConsoleUi, bookingConsoleUi);
+        startMainMenu(scanner, dashboardConsoleUi, employeeConsoleUi, shiftConsoleUi, absenceConsoleUi, restaurantTableConsoleUi, bookingConsoleUi);
     }
 
-    private static void startMainMenu(Scanner scanner, EmployeeConsoleUi employeeConsoleUi, ShiftConsoleUi shiftConsoleUi, AbsenceConsoleUi absenceConsoleUi, RestaurantTableConsoleUi restaurantTableConsoleUi, BookingConsoleUi bookingConsoleUi) {
+    private static void startMainMenu(Scanner scanner, DashboardConsoleUi dashboardConsoleUi, EmployeeConsoleUi employeeConsoleUi, ShiftConsoleUi shiftConsoleUi, AbsenceConsoleUi absenceConsoleUi, RestaurantTableConsoleUi restaurantTableConsoleUi, BookingConsoleUi bookingConsoleUi) {
         boolean running = true;
 
         while (running) {
             System.out.println("=== BookSys Main Menu ===");
-            System.out.println("1. Employee management");
-            System.out.println("2. Shift scheduling");
-            System.out.println("3. Absence management");
-            System.out.println("4. Restaurant tables");
-            System.out.println("5. Customer bookings");
-            System.out.println("6. Exit");
+            System.out.println("1. Dashboard");
+            System.out.println("2. Employee management");
+            System.out.println("3. Shift scheduling");
+            System.out.println("4. Absence management");
+            System.out.println("5. Restaurant tables");
+            System.out.println("6. Customer bookings");
+            System.out.println("7. Exit");
             System.out.print("Choose an option: ");
 
             if (!scanner.hasNextLine()) {
@@ -74,21 +80,24 @@ public class BookSysApp {
 
             switch (choice) {
                 case "1":
-                    employeeConsoleUi.start();
+                    dashboardConsoleUi.show();
                     break;
                 case "2":
-                    shiftConsoleUi.start();
+                    employeeConsoleUi.start();
                     break;
                 case "3":
-                    absenceConsoleUi.start();
+                    shiftConsoleUi.start();
                     break;
                 case "4":
-                    restaurantTableConsoleUi.start();
+                    absenceConsoleUi.start();
                     break;
                 case "5":
-                    bookingConsoleUi.start();
+                    restaurantTableConsoleUi.start();
                     break;
                 case "6":
+                    bookingConsoleUi.start();
+                    break;
+                case "7":
                     running = false;
                     System.out.println("Exiting BookSys.");
                     break;

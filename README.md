@@ -6,6 +6,12 @@ This first version focuses only on **employee management** so the project can gr
 
 ## Current Features
 
+### Dashboard
+- View today's bookings
+- View today's staff on shift
+- View upcoming absences
+- View quick totals for employees, tables, bookings, shifts, and absences
+
 ### Employee management
 - Add employees
 - Edit employees
@@ -65,6 +71,10 @@ BookSys/
         ├── db/
         │   ├── DatabaseManager.java
         │   └── SQLiteConnector.java
+        ├── dashboard/
+        │   ├── DashboardConsoleUi.java
+        │   ├── DashboardService.java
+        │   └── DashboardSummary.java
         ├── absence/
         │   ├── Absence.java
         │   ├── AbsenceConsoleUi.java
@@ -151,7 +161,7 @@ java -cp out:/usr/share/java/sqlite-jdbc.jar:/usr/share/java/slf4j-api.jar:/usr/
 ## Next Steps
 
 Planned future modules:
-- simple reports
+- deeper reports and analytics
 
 Recommended next build steps:
 1. Add reporting queries
