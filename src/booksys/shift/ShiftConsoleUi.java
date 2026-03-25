@@ -22,6 +22,9 @@ public class ShiftConsoleUi {
 
         while (running) {
             printMenu();
+            if (!scanner.hasNextLine()) {
+                return;
+            }
             String choice = scanner.nextLine().trim();
 
             try {

@@ -25,7 +25,15 @@ This first version focuses only on **employee management** so the project can gr
 - Assign employees to shifts
 - Prevent overlapping shifts for the same employee
 - Restrict shift assignment to active employees
+- Prevent assigning staff to new shifts when they are marked absent on that date
 - List, edit, and remove shifts
+
+### Absence management
+- Mark an employee as absent
+- Record holiday or sickness
+- Store an optional note
+- List, edit, and remove absences
+- Prevent duplicate absence records for the same employee on the same date
 
 - SQLite database setup with SQL schema
 - Console-based menu for simple local use
@@ -44,6 +52,11 @@ BookSys/
         ├── db/
         │   ├── DatabaseManager.java
         │   └── SQLiteConnector.java
+        ├── absence/
+        │   ├── Absence.java
+        │   ├── AbsenceConsoleUi.java
+        │   ├── AbsenceDao.java
+        │   └── AbsenceService.java
         ├── employee/
         │   ├── Employee.java
         │   ├── EmployeeDao.java
@@ -115,16 +128,15 @@ java -cp out:/usr/share/java/sqlite-jdbc.jar:/usr/share/java/slf4j-api.jar:/usr/
 ## Next Steps
 
 Planned future modules:
-- holiday/absence tracking
 - customer bookings
 - simple reports
 
 Recommended next build steps:
-1. Add absence/holiday records
-2. Add customers and bookings
-3. Add reporting queries
-4. Add search, filters, and better validation
-5. Improve scheduling views by employee/date
+1. Add customers and bookings
+2. Add reporting queries
+3. Add search, filters, and better validation
+4. Improve scheduling views by employee/date
+5. Add multi-day holiday ranges later if needed
 
 ## Employee Fields
 
@@ -150,10 +162,19 @@ Each shift stores:
 
 - A shift can only be assigned to an existing employee
 - A shift can only be assigned to an active employee
+- A shift cannot be assigned if the employee is marked absent on that date
 - End time must be after start time
 - Break minutes cannot be negative
 - Break minutes must be shorter than the shift length
 - Overlapping shifts for the same employee on the same date are blocked
+
+## Absence Rules
+
+- An absence can only be recorded for an existing employee
+- An absence can only be recorded for an active employee
+- Absence date must be in `YYYY-MM-DD` format
+- Absence type must be `holiday` or `sickness`
+- Duplicate absences for the same employee on the same date are blocked
 
 ## Design Goal
 

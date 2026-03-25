@@ -16,3 +16,12 @@ CREATE TABLE IF NOT EXISTS shifts (
     break_minutes INTEGER NOT NULL DEFAULT 0 CHECK (break_minutes >= 0),
     FOREIGN KEY (employee_id) REFERENCES employees(id)
 );
+
+CREATE TABLE IF NOT EXISTS absences (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    employee_id INTEGER NOT NULL,
+    absence_date TEXT NOT NULL,
+    absence_type TEXT NOT NULL,
+    note TEXT,
+    FOREIGN KEY (employee_id) REFERENCES employees(id)
+);

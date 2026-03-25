@@ -1,5 +1,6 @@
 package booksys.shift;
 
+import booksys.absence.AbsenceService;
 import booksys.employee.Employee;
 import booksys.employee.EmployeeService;
 
@@ -11,10 +12,12 @@ import java.util.List;
 public class ShiftService {
     private final ShiftDao shiftDao;
     private final EmployeeService employeeService;
+    private final AbsenceService absenceService;
 
-    public ShiftService(ShiftDao shiftDao, EmployeeService employeeService) {
+    public ShiftService(ShiftDao shiftDao, EmployeeService employeeService, AbsenceService absenceService) {
         this.shiftDao = shiftDao;
         this.employeeService = employeeService;
+        this.absenceService = absenceService;
     }
 
     public void addShift(int employeeId, String shiftDate, String startTime, String endTime, int breakMinutes) {
@@ -81,6 +84,10 @@ public class ShiftService {
         String normalizedDate = parsedDate.toString();
         String normalizedStart = parsedStart.toString();
         String normalizedEnd = parsedEnd.toString();
+
+        if (absenceService.isEmployeeAbsentOnDate(employeeId, normalizedDate)) {
+            throw new IllegalArgumentException("This employee is marked absent on that date.");
+        }
 
         if (shiftDao.hasOverlappingShift(employeeId, normalizedDate, normalizedStart, normalizedEnd, excludedShiftId)) {
             throw new IllegalArgumentException("This employee already has an overlapping shift.");

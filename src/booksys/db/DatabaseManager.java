@@ -31,10 +31,20 @@ public class DatabaseManager {
                 "FOREIGN KEY (employee_id) REFERENCES employees(id)" +
                 ")";
 
+        String createAbsencesTable = "CREATE TABLE IF NOT EXISTS absences (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "employee_id INTEGER NOT NULL, " +
+                "absence_date TEXT NOT NULL, " +
+                "absence_type TEXT NOT NULL, " +
+                "note TEXT, " +
+                "FOREIGN KEY (employee_id) REFERENCES employees(id)" +
+                ")";
+
         try (Connection connection = connector.getConnection();
              Statement statement = connection.createStatement()) {
             statement.execute(createEmployeesTable);
             statement.execute(createShiftsTable);
+            statement.execute(createAbsencesTable);
         } catch (SQLException e) {
             throw new RuntimeException("Failed to initialise database: " + e.getMessage(), e);
         }
