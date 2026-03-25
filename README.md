@@ -65,23 +65,35 @@ The application is designed to use a local database file named:
 
 ## Notes About Running
 
-This VM currently does not have Java installed, so the project could not be compiled locally during setup.
+This VM now has Java and the SQLite JDBC driver installed.
 
-Once Java is installed, the expected basic flow would be:
+Installed packages:
+- `openjdk-21-jdk`
+- `libxerial-sqlite-jdbc-java`
+- `libslf4j-java`
 
-1. Install a JDK
-2. Make sure the SQLite JDBC driver is available
-3. Compile the source files
-4. Run `booksys.BookSysApp`
+Included helper scripts:
+- `./build.sh`
+- `./run.sh`
 
-Example compile/run approach after Java is installed:
+Build the project:
 
 ```bash
-javac -d out src/booksys/BookSysApp.java src/booksys/db/*.java src/booksys/employee/*.java
-java -cp out booksys.BookSysApp
+./build.sh
 ```
 
-If you use the SQLite JDBC driver jar, include it on the classpath as well.
+Run the project:
+
+```bash
+./run.sh
+```
+
+Manual compile/run example:
+
+```bash
+javac -cp /usr/share/java/sqlite-jdbc.jar:/usr/share/java/slf4j-api.jar:/usr/share/java/slf4j-simple.jar -d out $(find src -name "*.java" | sort)
+java -cp out:/usr/share/java/sqlite-jdbc.jar:/usr/share/java/slf4j-api.jar:/usr/share/java/slf4j-simple.jar booksys.BookSysApp
+```
 
 ## Next Steps
 
