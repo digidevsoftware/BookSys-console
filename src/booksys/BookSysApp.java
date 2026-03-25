@@ -13,6 +13,8 @@ import booksys.db.SQLiteConnector;
 import booksys.employee.EmployeeConsoleUi;
 import booksys.employee.EmployeeDao;
 import booksys.employee.EmployeeService;
+import booksys.reports.ReportsConsoleUi;
+import booksys.reports.ReportsService;
 import booksys.restaurant.RestaurantTableConsoleUi;
 import booksys.restaurant.RestaurantTableDao;
 import booksys.restaurant.RestaurantTableService;
@@ -44,6 +46,7 @@ public class BookSysApp {
         BookingService bookingService = new BookingService(bookingDao, restaurantTableService);
 
         DashboardService dashboardService = new DashboardService(bookingDao, shiftDao, absenceDao, employeeDao, restaurantTableDao);
+        ReportsService reportsService = new ReportsService(bookingDao, shiftDao, absenceDao);
 
         Scanner scanner = new Scanner(System.in);
         DashboardConsoleUi dashboardConsoleUi = new DashboardConsoleUi(dashboardService, scanner);
@@ -52,11 +55,12 @@ public class BookSysApp {
         AbsenceConsoleUi absenceConsoleUi = new AbsenceConsoleUi(absenceService, employeeService, scanner);
         RestaurantTableConsoleUi restaurantTableConsoleUi = new RestaurantTableConsoleUi(restaurantTableService, scanner);
         BookingConsoleUi bookingConsoleUi = new BookingConsoleUi(bookingService, restaurantTableService, scanner);
+        ReportsConsoleUi reportsConsoleUi = new ReportsConsoleUi(reportsService, scanner);
 
-        startMainMenu(scanner, dashboardConsoleUi, employeeConsoleUi, shiftConsoleUi, absenceConsoleUi, restaurantTableConsoleUi, bookingConsoleUi);
+        startMainMenu(scanner, dashboardConsoleUi, employeeConsoleUi, shiftConsoleUi, absenceConsoleUi, restaurantTableConsoleUi, bookingConsoleUi, reportsConsoleUi);
     }
 
-    private static void startMainMenu(Scanner scanner, DashboardConsoleUi dashboardConsoleUi, EmployeeConsoleUi employeeConsoleUi, ShiftConsoleUi shiftConsoleUi, AbsenceConsoleUi absenceConsoleUi, RestaurantTableConsoleUi restaurantTableConsoleUi, BookingConsoleUi bookingConsoleUi) {
+    private static void startMainMenu(Scanner scanner, DashboardConsoleUi dashboardConsoleUi, EmployeeConsoleUi employeeConsoleUi, ShiftConsoleUi shiftConsoleUi, AbsenceConsoleUi absenceConsoleUi, RestaurantTableConsoleUi restaurantTableConsoleUi, BookingConsoleUi bookingConsoleUi, ReportsConsoleUi reportsConsoleUi) {
         boolean running = true;
 
         while (running) {
@@ -67,7 +71,8 @@ public class BookSysApp {
             System.out.println("4. Absence management");
             System.out.println("5. Restaurant tables");
             System.out.println("6. Customer bookings");
-            System.out.println("7. Exit");
+            System.out.println("7. Reports");
+            System.out.println("8. Exit");
             System.out.print("Choose an option: ");
 
             if (!scanner.hasNextLine()) {
@@ -98,6 +103,9 @@ public class BookSysApp {
                     bookingConsoleUi.start();
                     break;
                 case "7":
+                    reportsConsoleUi.start();
+                    break;
+                case "8":
                     running = false;
                     System.out.println("Exiting BookSys.");
                     break;

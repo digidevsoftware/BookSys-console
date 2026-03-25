@@ -54,6 +54,12 @@ This first version focuses only on **employee management** so the project can gr
 - Prevent party sizes that exceed table capacity
 - List, edit, and remove bookings
 
+### Reports
+- View bookings by date
+- View busiest booking days
+- View employee shift totals
+- View absence counts
+
 - SQLite database setup with SQL schema
 - Console-based menu for simple local use
 
@@ -90,6 +96,12 @@ BookSys/
         │   ├── EmployeeDao.java
         │   ├── EmployeeService.java
         │   └── EmployeeConsoleUi.java
+        ├── reports/
+        │   ├── AbsenceCountReportItem.java
+        │   ├── BusiestDayReportItem.java
+        │   ├── EmployeeShiftTotalReportItem.java
+        │   ├── ReportsConsoleUi.java
+        │   └── ReportsService.java
         ├── restaurant/
         │   ├── RestaurantTable.java
         │   ├── RestaurantTableConsoleUi.java
@@ -164,11 +176,11 @@ Planned future modules:
 - deeper reports and analytics
 
 Recommended next build steps:
-1. Add reporting queries
-2. Add search, filters, and better validation
-3. Improve scheduling views by employee/date
-4. Add multi-day holiday ranges later if needed
-5. Add booking durations or time-slot ranges later if needed
+1. Add search, filters, and better validation
+2. Improve scheduling views by employee/date
+3. Add multi-day holiday ranges later if needed
+4. Add booking durations or time-slot ranges later if needed
+5. Add export options for reports later if needed
 
 ## Employee Fields
 
